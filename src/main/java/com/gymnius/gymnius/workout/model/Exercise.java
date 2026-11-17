@@ -33,4 +33,7 @@ public class Exercise {
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private OffsetDateTime createdAt;
+
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
 }

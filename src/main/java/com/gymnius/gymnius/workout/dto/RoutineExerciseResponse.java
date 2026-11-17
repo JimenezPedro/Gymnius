@@ -7,6 +7,7 @@ public record RoutineExerciseResponse(
         Long exerciseId,
         String exerciseName,
         MuscleGroup muscleGroup,
+        String imageUrl,
         String dayLabel,
         Integer orderIndex,
         Integer targetSets,

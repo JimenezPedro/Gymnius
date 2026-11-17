@@ -30,7 +30,7 @@ public class WorkoutService {
     @Transactional(readOnly = true)
     public List<ExerciseResponse> getAvailableExercises(User user) {
         return exerciseRepository.findAvailableForUser(user.getId()).stream()
-                .map(e -> new ExerciseResponse(e.getId(), e.getName(), e.getMuscleGroup(), e.getDescription(), e.getCreatedBy() != null))
+                .map(e -> new ExerciseResponse(e.getId(), e.getName(), e.getMuscleGroup(), e.getDescription(), e.getImageUrl(), e.getCreatedBy() != null))
                 .toList();
     }
 
@@ -43,7 +43,7 @@ public class WorkoutService {
                 .createdBy(user)
                 .build();
         Exercise saved = exerciseRepository.save(exercise);
-        return new ExerciseResponse(saved.getId(), saved.getName(), saved.getMuscleGroup(), saved.getDescription(), true);
+        return new ExerciseResponse(saved.getId(), saved.getName(), saved.getMuscleGroup(), saved.getDescription(), saved.getImageUrl(), true);
     }
 
     // --- 2. RUTINAS (PROPIAS Y ASIGNADAS POR ENTRENADOR) ---
@@ -225,6 +225,7 @@ public class WorkoutService {
                         re.getExercise().getId(),
                         re.getExercise().getName(),
                         re.getExercise().getMuscleGroup(),
+                        re.getExercise().getImageUrl(),
                         re.getDayLabel(),
                         re.getOrderIndex(),
                         re.getTargetSets(),
